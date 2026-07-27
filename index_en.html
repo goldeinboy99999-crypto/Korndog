@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corndogs Sergeli | Menu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index_en.html" class="logo">🌭 Corndogs Sergeli</a>
+        <nav>
+            <ul>
+                <li><a href="index_en.html">Menu</a></li>
+                <li><a href="about_en.html">About Us</a></li>
+                <li class="lang-switch">
+                    <a href="index.html">RU</a> | 
+                    <a href="index_en.html" class="active">EN</a> | 
+                    <a href="index_uz.html">UZ</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="auth-buttons"><button>Sign Up</button></div>
+    </header>
+
+    <section class="section">
+        <h1>Our Crispy Menu</h1>
+        <div class="grid">
+            <div class="card" onclick="openModal('Classic', 'Juicy sausage in crispy corn batter.', '22 000 UZS')">
+                <img src="./image copy.png" alt="Classic">
+                <div class="card-info"><h3>Classic</h3><div class="card-price">22 000 UZS</div></div>
+            </div>
+            <div class="card" onclick="openModal('Cheese Explosion', '100% stretchy mozzarella cheese.', '28 000 UZS')">
+                <img src="./image.png" alt="Cheese">
+                <div class="card-info"><h3>Cheese Explosion</h3><div class="card-price">28 000 UZS</div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="socials"><a href="#">Instagram</a> | <a href="#">Telegram</a></div>
+        <p>© 2026 Corndogs Sergeli.</p>
+    </footer>
+
+    <div id="itemModal" class="item-modal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <span class="close-btn" onclick="document.getElementById('itemModal').style.display='none'">&times;</span>
+            <h2 id="mTitle">Title</h2>
+            <p id="mDesc" style="color:#666; margin:10px 0;">Description</p>
+            <div id="mPrice" style="color:#E63946; font-size:22px; font-weight:bold;">Price</div>
+            <button class="order-btn">Add to Cart</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, desc, price) {
+            document.getElementById('mTitle').innerText = title; document.getElementById('mDesc').innerText = desc; document.getElementById('mPrice').innerText = price; document.getElementById('itemModal').style.display = 'flex';
+        }
+        function closeModal(e) { if(e.target.id === 'itemModal') document.getElementById('itemModal').style.display = 'none'; }
+    </script>
+</body>
+</html>

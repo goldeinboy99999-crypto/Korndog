@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корндоги Сергели | Меню</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Popup выбора языка при входе -->
+    <div id="langPopup" class="lang-modal">
+        <h2>Выберите язык / Choose Language / Tilni tanlang</h2>
+        <div class="lang-btns">
+            <a href="#" onclick="closeLangPopup()">🇷🇺 Русский</a>
+            <a href="index_en.html">🇬🇧 English</a>
+            <a href="index_uz.html">🇺🇿 O'zbekcha</a>
+        </div>
+    </div>
+
+    <header>
+        <a href="index_ru.html" class="logo">🌭 Корндоги Сергели</a>
+        <nav>
+            <ul>
+                <li><a href="index_ru.html">Меню</a></li>
+                <li><a href="about_ru.html">О нас</a></li>
+                <li class="lang-switch">
+                    <a href="index.html" class="active">RU</a> | 
+                    <a href="index_en.html">EN</a> | 
+                    <a href="index_uz.html">UZ</a>
+                </li>
+            </ul>
+        </nav>
+        <div class="auth-buttons"><button>Регистрация</button></div>
+    </header>
+
+    <section class="section">
+        <h1>Наше Хрустящее Меню</h1>
+        <div class="grid">
+            <div class="card" onclick="openModal('Классический', 'Сочная сосиска в кукурузном тесте.', '22 000 UZS')">
+                <img src="./image copy.png" alt="Классический">
+                <div class="card-info"><h3>Классический</h3><div class="card-price">22 000 UZS</div></div>
+            </div>
+            <div class="card" onclick="openModal('Сырный Взрыв', '100% тянущаяся моцарелла.', '28 000 UZS')">
+                <img src="./image.png" alt="Сырный">
+                <div class="card-info"><h3>Сырный Взрыв</h3><div class="card-price">28 000 UZS</div></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="socials"><a href="#">Instagram</a> | <a href="#">Telegram</a></div>
+        <p>© 2026 Корндоги Сергели.</p>
+    </footer>
+
+    <!-- Модальное окно товара -->
+    <div id="itemModal" class="item-modal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <span class="close-btn" onclick="document.getElementById('itemModal').style.display='none'">&times;</span>
+            <h2 id="mTitle">Название</h2>
+            <p id="mDesc" style="color:#666; margin:10px 0;">Описание</p>
+            <div id="mPrice" style="color:#E63946; font-size:22px; font-weight:bold;">Цена</div>
+            <button class="order-btn">Добавить в заказ</button>
+        </div>
+    </div>
+
+    <script>
+        // Закрытие начального окна выбора языка
+        function closeLangPopup() { document.getElementById('langPopup').style.display = 'none'; }
+        
+        function openModal(title, desc, price) {
+            document.getElementById('mTitle').innerText = title;
+            document.getElementById('mDesc').innerText = desc;
+            document.getElementById('mPrice').innerText = price;
+            document.getElementById('itemModal').style.display = 'flex';
+        }
+        function closeModal(e) { if(e.target.id === 'itemModal') document.getElementById('itemModal').style.display = 'none'; }
+    </script>
+</body>
+</html>
